@@ -8,7 +8,7 @@ export const env = (k, d = "") => {
   const v = globalThis.Netlify?.env?.get?.(k) ?? process.env[k];
   return v === undefined || v === null || v === "" ? d : String(v);
 };
-export const SITE_URL = () => env("SITE_URL", env("URL", "https://elvinmade.com")).replace(/\/+$/, "");
+export const SITE_URL = () => env("SITE_URL", env("URL", "https://www.echstones.com")).replace(/\/+$/, "");
 export const autoPublishVerified = () => env("AUTO_PUBLISH_VERIFIED", "true").toLowerCase() !== "false";
 
 /* ---------- storage ---------- */

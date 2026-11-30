@@ -15,3 +15,16 @@
     Cache-Control = "no-store"
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
+
+# Old address -> new address (permanent). Keeps the page path, e.g. /admin-reviews.html.
+[[redirects]]
+  from = "https://elvinmade.com/*"
+  to = "https://www.echstones.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.elvinmade.com/*"
+  to = "https://www.echstones.com/:splat"
+  status = 301
+  force = true
