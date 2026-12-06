@@ -54,6 +54,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .type .ic{font-size:2.4rem;margin-bottom:12px}
 .type h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.6rem}
 .type p{color:var(--ink-soft);font-size:.86rem;font-weight:300;margin-top:6px}
+/* foundation / style */
+.fnd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;max-width:960px;margin:0 auto}
+.fnd{border:1px solid var(--line);background:var(--paper);padding:10px 10px 16px;text-align:center;transition:.25s;position:relative}
+.fnd:hover{border-color:var(--gold)}
+.fnd.on{border-color:var(--ink);background:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.fnd img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:12px}
+.fnd h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.3rem;line-height:1.15}
+.fnd .sd{display:block;font-size:.7rem;color:var(--ink-soft);margin-top:4px;font-weight:300}
+.fnd .chk{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--paper);font-size:.8rem;display:none;place-items:center}
+.fnd.on .chk{display:grid}
 /* stones */
 .stone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
 .stone{border:1px solid var(--line);background:var(--paper);padding:16px 10px;text-align:center;transition:.2s;position:relative}
@@ -87,6 +97,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sumbox h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.3rem;margin-bottom:14px}
 .srow{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;padding:6px 0;color:var(--ink-soft);border-bottom:1px solid var(--line2)}
 .srow b{color:var(--ink);font-weight:600;text-align:right}
+/* strand preview, price, extras, share link */
+.strand{display:block;margin:0 auto 6px;max-width:200px;width:100%;height:auto}
+.strand-cap{text-align:center;font-size:.68rem;color:var(--ink-soft);font-weight:300;margin:0 0 14px}
+.price-note{font-size:.72rem;color:var(--ink-soft);font-weight:300;margin-top:10px}
+.xtra{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.2s;text-align:left;width:100%;background:var(--paper);color:var(--ink);font-family:inherit}
+.xtra:hover{border-color:var(--gold)}
+.xtra.on{border-color:var(--ink);background:var(--cream)}
+.xtra .bx{flex:0 0 20px;height:20px;border:1px solid var(--line);display:grid;place-items:center;font-size:.75rem;margin-top:2px;color:transparent}
+.xtra.on .bx{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.xtra b{display:block;font-size:.88rem;font-weight:600}
+.xtra small{display:block;font-size:.74rem;color:var(--ink-soft);font-weight:300;margin-top:3px}
+.xsub{margin:2px 0 16px 34px}
+.share{max-width:620px;margin:22px auto 0;text-align:center}
+.share .cin{margin-top:10px;font-size:.8rem}
 /* nav buttons */
 .navbtns{display:flex;justify-content:space-between;gap:14px;max-width:620px;margin:40px auto 0}
 .btn{padding:15px 34px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid var(--ink)}
@@ -146,15 +170,22 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
       </div>
     </div>
 
-    <!-- STEP 2: stones -->
+    <!-- STEP 2: foundation or style (depends on bracelet / necklace) -->
     <div class="step" data-step="1">
+      <div class="step-h"><h2 class="serif">Foundation or style</h2><p id="fndSub">Choose the design your piece is built on.</p></div>
+      <div class="pick-note" id="fndNote">No foundation selected yet.</div>
+      <div class="fnd-grid" id="fndGrid"></div>
+    </div>
+
+    <!-- STEP 3: stones -->
+    <div class="step" data-step="2">
       <div class="step-h"><h2 class="serif">Choose your stones</h2><p>Pick one or several — mix them for a custom blend.</p></div>
       <div class="pick-note" id="pickNote">No stones selected yet.</div>
       <div class="stone-grid" id="stoneGrid"></div>
     </div>
 
-    <!-- STEP 3: fit + size/length -->
-    <div class="step" data-step="2">
+    <!-- STEP 4: fit + size/length -->
+    <div class="step" data-step="3">
       <div class="step-h"><h2 class="serif">Fit &amp; size</h2><p>Tell us who it's for and how it should fit.</p></div>
       <div class="optblock">
         <div class="lbl">Made for</div>
@@ -167,8 +198,8 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
       </div>
     </div>
 
-    <!-- STEP 4: stone size + personalize -->
-    <div class="step" data-step="3">
+    <!-- STEP 5: stone size + personalize -->
+    <div class="step" data-step="4">
       <div class="step-h"><h2 class="serif">Finishing touches</h2><p>Bead size and any personal details.</p></div>
       <div class="optblock">
         <div class="lbl">Stone size</div>
@@ -177,11 +208,21 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
         <div class="btns-row" id="zodBtns" style="display:grid;grid-template-columns:repeat(4,1fr)"></div>
         <div class="lbl">Personalization <span class="opt">optional</span></div>
         <input class="cin" id="pNote" maxlength="160" placeholder="Initials, a charm, a custom length, a specific stone…" oninput="renderSummary()">
+        <div class="lbl">Extras <span class="opt">optional</span></div>
+        <button type="button" class="xtra" id="xGift" onclick="toggleExtra('gift')"><span class="bx">✓</span><span><b>Gift box &amp; handwritten note</b><small id="xGiftP"></small></span></button>
+        <div class="xsub" id="giftWrap" style="display:none"><textarea class="cin" id="giftNote" rows="2" maxlength="200" placeholder="Your note, written by hand on a card…" oninput="renderSummary()"></textarea></div>
+        <button type="button" class="xtra" id="xClasp" onclick="toggleExtra('clasp')"><span class="bx">✓</span><span><b>EchElon signature clasp</b><small id="xClaspP"></small></span></button>
+        <button type="button" class="xtra" id="xPair" onclick="toggleExtra('pair')"><span class="bx">✓</span><span><b>Make it a pair</b><small id="xPairP">A second matching piece in another size, for a partner or a friend.</small></span></button>
+        <div class="xsub" id="pairWrap" style="display:none">
+          <div class="btns-row" id="pairFitRow"></div>
+          <div class="btns-row" id="pairSizeBtns" style="margin-top:10px"></div>
+          <div class="hint" id="pairHint">Please choose a size for the second piece.</div>
+        </div>
       </div>
     </div>
 
-    <!-- STEP 5: details -->
-    <div class="step" data-step="4">
+    <!-- STEP 6: details -->
+    <div class="step" data-step="5">
       <div class="step-h"><h2 class="serif">Your details</h2><p>Review your design and send your request.</p></div>
       <div class="form-grid">
         <div class="dep"><b>No payment now.</b> Submit your request and we'll email you to confirm the design, pricing and a small deposit to begin.</div>
@@ -201,19 +242,24 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
     </div>
 
     <!-- DONE -->
-    <div class="step" data-step="5">
+    <div class="step" data-step="6">
       <div class="done"><div class="ck">✓</div><h2 class="serif">Thank you.</h2>
         <p>We've received your custom design request and will email you shortly to confirm the details, pricing and deposit. Reference <b id="refno"></b></p>
         <div style="margin-top:26px"><a class="btn btn-line" href="index.html">Back to shop</a></div>
       </div>
     </div>
 
-    <!-- live summary (steps 2-4) -->
+    <!-- live summary (steps 2-5) -->
     <div id="liveSum" class="optblock" style="margin-top:36px;display:none">
       <div class="sumbox">
         <h4 class="serif">Your design so far</h4>
         <div id="summary1"></div>
       </div>
+    </div>
+
+    <div class="share" id="shareBox" style="display:none">
+      <button type="button" class="btn btn-line" onclick="copyShare()">Copy link to this design</button>
+      <input class="cin" id="shareUrl" readonly style="display:none" onclick="this.select()" aria-label="Link to this design">
     </div>
 
     <div class="navbtns" id="navBtns">
@@ -235,9 +281,24 @@ const SIZES={Women:[{"label":"XS","in":"6.0\""},{"label":"S","in":"6.5\""},{"lab
 const NECK_LENGTHS=["16","18","20","22","24"];
 const BEADS=["6mm","8mm"];
 const ZODIAC=[["Aries","\u2648"],["Taurus","\u2649"],["Gemini","\u264A"],["Cancer","\u264B"],["Leo","\u264C"],["Virgo","\u264D"],["Libra","\u264E"],["Scorpio","\u264F"],["Sagittarius","\u2650"],["Capricorn","\u2651"],["Aquarius","\u2652"],["Pisces","\u2653"]];
-const STEP_NAMES=["Piece","Stones","Fit","Details","Submit"];
+const STEP_NAMES=["Piece","Foundation","Stones","Fit","Details","Submit"];
+// Foundation or style options, by piece type. img = file in images/
+const FOUNDATIONS={
+  // c = the regular clasp each style comes with, read from its own product photo (Dec 6):
+  //   "barrel" = metal barrel clasp, "stretch" = stretch cord with no clasp, null = no clasp drawn (necklaces: Darrick said leave it out for now, Dec 6).
+  bracelet:[{n:"Trinity",m:"gold",c:"stretch",img:"trinity",d:"Tiger's eye, onyx & hematite"},{n:"Black Tie",m:"silver",c:"barrel",img:"black-tie",d:"Onyx & black pav\u00e9"},{n:"Rose",m:"rose",c:"stretch",img:"rose",d:"White agate & rose gold"},{n:"Silver Tiger",m:"silver",c:"stretch",img:"silver-tiger",d:"Tiger's eye & silver"},{n:"Gilded Steel",m:"gold",c:"barrel",img:"gilded-steel",d:"Gold & silver hematite"}],
+  necklace:[{n:"Reaper's Chain",m:"gold",c:null,img:"reapers-chain",d:"Hematite & gold skulls"},{n:"Onyx & Hematite",m:"silver",c:null,img:"onyx-hematite-necklace",d:"Matte onyx & hematite"},{n:"Chakra",m:"silver",c:null,img:"chakra-necklace",d:"Seven chakra stones"},{n:"Malachite Horn",m:"gold",c:null,img:"malachite-horn",d:"Malachite, jade & gold horn"}]};
 
-let step=0, type=null, chosen=[], fit='Women', size=null, bead='8mm', zodiac=null;
+// Prices and timing. null = not set yet, so the page says "confirmed by email".
+const PRICE_FROM={bracelet:50,necklace:75};   // lowest price in the shop for each piece type
+const GIFT_BOX_PRICE=0;      // free (Darrick, Dec 6). e.g. 8 for $8
+const CLASP_PRICE=10;        // signature clasp upgrade, per piece (Darrick, Dec 6)
+const PAIR_DISCOUNT_PCT=10;  // % off when ordering a pair (Darrick, Dec 6)
+const CRAFT_DAYS=[[5,9],[5,10]]; // business days to make: one piece, two pieces (site: 5-9 days for one, 1-2 weeks for 2-3)
+const SHIP_DAYS=[3,5];           // US transit, business days
+
+let step=0, type=null, foundation=null, chosen=[], fit='Women', size=null, bead='8mm', zodiac=null;
+let giftBox=false, clasp=false, pair=false, pairFit='Women', pairSize=null;
 
 // build step nav
 function renderStepsNav(){
@@ -248,16 +309,30 @@ function renderStepsNav(){
 function showStep(){
   document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===step));
   renderStepsNav();
-  const onForm = step>=4;
-  $('navBtns').style.display = step>=5 ? 'none' : (step===4?'none':'flex');
-  $('liveSum').style.display = (step>=1 && step<=3)?'block':'none';
+  const onForm = step>=5;
+  $('navBtns').style.display = step>=6 ? 'none' : (step===5?'none':'flex');
+  $('liveSum').style.display = (step>=1 && step<=4)?'block':'none';
+  $('shareBox').style.display = (step>=2 && step<=5 && foundation)?'block':'none';
+  if(step===4) renderExtras();
   $('prevBtn').style.display = step===0?'none':'inline-block';
-  if(step<=3) renderSummary();
-  if(step===4){ renderSummary(); }
+  if(step===1) renderFoundations();
+  if(step<=4) renderSummary();
+  if(step===5){ renderSummary(); }
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function pickType(t,el){type=t;document.querySelectorAll('.type').forEach(x=>x.classList.remove('on'));el.classList.add('on');
-  renderSize();renderSummary();setTimeout(nextStep,220);}
+function pickType(t,el){if(type!==t){foundation=null;size=null;pairSize=null;} // switching piece type resets the foundation (and size, which differs by type)
+  type=t;document.querySelectorAll('.type').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+  renderFoundations();renderSize();renderSummary();setTimeout(nextStep,220);}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFoundations(){
+  const list=FOUNDATIONS[type]||[];
+  $('fndSub').textContent= type==='necklace'?'Choose the necklace design your piece is built on.':'Choose the bracelet design your piece is built on.';
+  $('fndGrid').innerHTML=list.map((f,i)=>
+    `<button class="fnd${foundation===f.n?' on':''}" onclick="pickFoundation(${i})">
+      <span class="chk">✓</span><img src="images/${f.img}.webp" alt="${esc(f.n)}" loading="lazy"><h3 class="serif">${esc(f.n)}</h3><span class="sd">${esc(f.d)}</span></button>`).join('');
+  $('fndNote').textContent = foundation? `Selected: ${foundation}` : 'No foundation selected yet.';
+}
+function pickFoundation(i){const f=(FOUNDATIONS[type]||[])[i]; if(!f) return; foundation=f.n; renderFoundations(); renderSummary(); setTimeout(nextStep,220);}
 function renderStones(){
   $('stoneGrid').innerHTML=STONES.map((s,i)=>
     `<button class="stone${chosen.includes(s.n)?' on':''}" style="--sc:${s.c}" onclick="toggleStone('${s.n.replace(/'/g,"\\'")}',this)">
@@ -288,21 +363,183 @@ function pickZod(n,el){zodiac = (zodiac===n?null:n);document.querySelectorAll('#
 function sizeText(){ if(!size) return '—'; return type==='necklace'? size+'\"' : size+' · '+((SIZES[fit].find(s=>s.label===size)||{}).in||''); }
 function summaryHTML(){
   const note=$('pNote')?$('pNote').value.trim():'';
-  return `<div class="srow"><span>Piece</span><b>${type?type[0].toUpperCase()+type.slice(1):'—'}</b></div>
+  const pi=priceInfo(), ar=arrival();
+  const row=(k,v)=>`<div class="srow"><span>${k}</span><b>${v}</b></div>`;
+  return strandSVG() + `<div class="srow"><span>Piece</span><b>${type?type[0].toUpperCase()+type.slice(1):'—'}</b></div>
+    <div class="srow"><span>Foundation</span><b>${foundation?esc(foundation):'—'}</b></div>
     <div class="srow"><span>Stones</span><b>${chosen.length?chosen.join(', '):'—'}</b></div>
     <div class="srow"><span>${type==='necklace'?'Length':'Fit &amp; size'}</span><b>${type==='necklace'?sizeText():fit+"'s "+sizeText()}</b></div>
     <div class="srow"><span>Stone size</span><b>${bead}</b></div>
     <div class="srow"><span>Zodiac</span><b>${zodiac||'None'}</b></div>
-    <div class="srow"><span>Personalization</span><b>${note||'None'}</b></div>`;
+    <div class="srow"><span>Personalization</span><b>${note?esc(note):'None'}</b></div>`
+    + (clasp?row('Clasp','EchElon signature'):'')
+    + (giftBox?row('Gift box',($('giftNote')&&$('giftNote').value.trim())?'Yes, with a note':'Yes'):'')
+    + (pair?row('Pair','Second piece: '+pairSizeText()):'')
+    + row('Price', pi?pi.text:'—')
+    + row('Est. arrival', ar?ar.text+(ar.warn?` <small style="display:block;font-weight:400;color:var(--gold)">${ar.warn}</small>`:''):'—')
+    + `<div class="price-note">Final price confirmed by email. No payment now. Arrival is an estimate if your design is confirmed today.</div>`;
+}
+
+// ---- Live strand preview (drawn from the stones picked) ----
+function strandSVG(){
+  if(!type) return '';
+  const cols=chosen.map(n=>(STONES.find(s=>s.n===n)||{}).c).filter(Boolean);
+  const pal=cols.length?cols:['#3a343a'];
+  const kind=clasp?'echelon':claspKind(), mm=bead==='6mm'?6:8, CLASP_MM=kind==='echelon'?20:kind==='barrel'?12:0; // EchElon clasp ~20mm of the strand, regular barrel ~12mm, stretch cord none
+  let pts=[], r, vb, cl=null;
+  if(type==='necklace'){
+    const lenMM=(+size||18)*25.4, gapMM=CLASP_MM;
+    const n=Math.max(16,Math.min(90,Math.round((lenMM-gapMM)/mm)));
+    const cx=110,cy=12,rx=86,ry=158, S=600, acc=[0], P=[[cx+rx,cy]];
+    for(let i=1;i<=S;i++){const t=Math.PI*i/S,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);acc.push(acc[i-1]+Math.hypot(x-P[i-1][0],y-P[i-1][1]));P.push([x,y]);}
+    const L=acc[S], px=L/lenMM, g=gapMM*px, span=L-g; let j=0;
+    for(let k=0;k<n;k++){let d=span*k/(n-1); if(d>=span/2) d+=g; while(j<S&&acc[j+1]<d) j++; pts.push(P[j]);}
+    r=Math.min(9,span/(n-1)/2*0.95); vb='0 0 220 190';
+    cl={x:cx,y:cy+ry,s:px}; // clasp drawn at the front, so it shows
+  } else {
+    const inch=size?parseFloat((SIZES[fit].find(s=>s.label===size)||{}).in):7;
+    const lenMM=(inch+0.5)*25.4, gapMM=CLASP_MM, R=72, px=2*Math.PI*R/lenMM;
+    const n=Math.round((lenMM-gapMM)/mm), ga=gapMM/lenMM*2*Math.PI, span=2*Math.PI-ga;
+    for(let k=0;k<n;k++){const t=-Math.PI/2+ga/2+(k+0.5)*span/n;pts.push([100+R*Math.cos(t),100+R*Math.sin(t)]);}
+    r=Math.min(14,span*R/n/2*0.95); vb='0 0 200 200';
+    cl={x:100,y:100-R,s:px};
+  }
+  const beads=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${pal[i%pal.length]}" stroke="rgba(0,0,0,.45)" stroke-width=".8"/><circle cx="${(p[0]-r*.35).toFixed(1)}" cy="${(p[1]-r*.35).toFixed(1)}" r="${(r*.28).toFixed(1)}" fill="#fff" opacity=".28"/>`).join('');
+  const label=kind==='echelon'?' and the EchElon signature clasp':kind==='stretch'?' on stretch cord':kind==='barrel'?' and the regular clasp':'';
+  const claspArt=kind==='echelon'?claspSVG(cl.x,cl.y,cl.s):kind==='barrel'?regularClaspSVG(cl.x,cl.y,cl.s,metal()):'';
+  const cap=kind==='echelon'?'Shown with the EchElon signature clasp. ':kind==='stretch'?'Stretch cord, no clasp. ':kind==='barrel'?'Shown with the regular clasp. ':'';
+  return `<svg class="strand" viewBox="${vb}" role="img" aria-label="Preview of your ${type} with the stones you picked${label}">${beads}${claspArt}</svg><div class="strand-cap">${cap}Preview only. Each piece is strung by hand.</div>`;
+}
+// Regular clasp that comes with every piece: a small metal barrel clasp, in the foundation's metal.
+const METALS={gold:['#c9a45c','#8a6d3b','#f0dca8'],silver:['#c9ccd2','#7d8189','#f4f5f7'],rose:['#d9a08a','#9c6b5a','#f5d6c9']};
+function metal(){const f=(FOUNDATIONS[type]||[]).find(x=>x.n===foundation);return (f&&f.m)||'silver';}
+// Regular clasp for the chosen style: 'barrel', 'stretch', or 'none' (not set yet, so nothing is drawn).
+function claspKind(){const f=(FOUNDATIONS[type]||[]).find(x=>x.n===foundation);return (f&&f.c)||'none';}
+function regularClaspSVG(x,y,s,m){
+  const [c,d,h]=METALS[m]||METALS.silver, f=v=>(+v).toFixed(1);
+  const hl=5*s, hh=Math.max(2.6*s,3.5), cap=1*s;
+  return `<g class="reg-clasp" aria-hidden="true">`
+   +`<rect x="${f(x-hl-cap)}" y="${f(y-hh*0.7)}" width="${f(cap)}" height="${f(hh*1.4)}" rx="${f(cap*0.4)}" fill="${d}"/>`
+   +`<rect x="${f(x+hl)}" y="${f(y-hh*0.7)}" width="${f(cap)}" height="${f(hh*1.4)}" rx="${f(cap*0.4)}" fill="${d}"/>`
+   +`<rect x="${f(x-hl)}" y="${f(y-hh)}" width="${f(hl*2)}" height="${f(hh*2)}" rx="${f(hh*0.45)}" fill="${c}" stroke="${d}" stroke-width=".8"/>`
+   +`<line x1="${f(x-hl*0.35)}" y1="${f(y-hh)}" x2="${f(x-hl*0.35)}" y2="${f(y+hh)}" stroke="${d}" stroke-width=".8"/>`
+   +`<line x1="${f(x)}" y1="${f(y-hh)}" x2="${f(x)}" y2="${f(y+hh)}" stroke="${d}" stroke-width="1"/>`
+   +`<line x1="${f(x+hl*0.35)}" y1="${f(y-hh)}" x2="${f(x+hl*0.35)}" y2="${f(y+hh)}" stroke="${d}" stroke-width=".8"/>`
+   +`<rect x="${f(x-hl*0.9)}" y="${f(y-hh*0.75)}" width="${f(hl*1.8)}" height="${f(hh*0.35)}" rx="${f(hh*0.17)}" fill="${h}" opacity=".55"/>`
+   +`</g>`;
+}
+// EchElon signature toggle, drawn from the design sheet: diamond emblem ring, bar lying across it.
+function claspSVG(x,y,s){
+  const f=v=>(+v).toFixed(1), G='#c9a45c', D='#8a6d3b';
+  const ro=9*s, ri=5.5*s, bl=12*s, bh=Math.max(2.8*s,4)/2, cw=1.6*s;
+  const dia=h=>`${f(x)},${f(y-h)} ${f(x+h)},${f(y)} ${f(x)},${f(y+h)} ${f(x-h)},${f(y)}`;
+  const chev=sg=>`<polyline points="${f(x+sg*(ri+cw*1.6))},${f(y-cw)} ${f(x+sg*(ri+cw*0.7))},${f(y)} ${f(x+sg*(ri+cw*1.6))},${f(y+cw)}" fill="none" stroke="${G}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const bar=`${f(x-bl)},${f(y)} ${f(x-bl+s)},${f(y-bh)} ${f(x+bl-s)},${f(y-bh)} ${f(x+bl)},${f(y)} ${f(x+bl-s)},${f(y+bh)} ${f(x-bl+s)},${f(y+bh)}`;
+  return `<g class="clasp" aria-hidden="true">`
+   +`<polygon points="${dia(ro)}" fill="#1c1813" stroke="${G}" stroke-width="1.6" stroke-linejoin="round"/>`
+   +`<polygon points="${dia(ro*0.82)}" fill="none" stroke="${D}" stroke-width=".7" stroke-linejoin="round"/>`
+   +`<polygon points="${dia(ri)}" fill="#141114" stroke="${G}" stroke-width="1.2" stroke-linejoin="round"/>`
+   +chev(-1)+chev(1)
+   +`<polygon points="${bar}" fill="#1c1813" stroke="${G}" stroke-width="1.5" stroke-linejoin="round"/>`
+   +`<line x1="${f(x-bl+s)}" y1="${f(y)}" x2="${f(x+bl-s)}" y2="${f(y)}" stroke="${D}" stroke-width=".6"/>`
+   +`<circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(1.6*s,2.5))}" fill="#1c1813" stroke="${G}" stroke-width="1.1"/>`
+   +`</g>`;
+}
+
+// ---- Price and arrival ----
+function priceInfo(){
+  if(!type) return null;
+  const n=pair?2:1; let total=PRICE_FROM[type]*n, unknown=false;
+  if(clasp){ if(CLASP_PRICE==null) unknown=true; else total+=CLASP_PRICE*n; }
+  if(giftBox){ if(GIFT_BOX_PRICE==null) unknown=true; else total+=GIFT_BOX_PRICE; }
+  if(pair && PAIR_DISCOUNT_PCT) total=Math.round(total*(100-PAIR_DISCOUNT_PCT))/100;
+  const amt=Number.isInteger(total)?String(total):total.toFixed(2);
+  return {text:'From $'+amt+(unknown?' + extras':'')+(pair&&PAIR_DISCOUNT_PCT?` (${PAIR_DISCOUNT_PCT}% off the pair)`:''), unknown};
+}
+function addBiz(d,n){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());while(n>0){x.setDate(x.getDate()+1);const w=x.getDay(),md=(x.getMonth()+1)+'-'+x.getDate();if(w===0||w===6||md==='12-25'||md==='1-1')continue;n--;}return x;}
+function arrival(){
+  if(!type) return null;
+  const c=CRAFT_DAYS[pair?1:0], now=new Date();
+  const a=addBiz(now,c[0]+SHIP_DAYS[0]), b=addBiz(now,c[1]+SHIP_DAYS[1]);
+  const f=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const xmas=new Date(now.getFullYear(),11,25); let warn='';
+  if(now<xmas){ if(a>=xmas) warn='After Christmas'; else if(b>=xmas) warn='May arrive after Christmas'; }
+  return {text:f(a)+' – '+f(b), warn};
+}
+
+// ---- Extras: gift box, clasp, pair ----
+function priceLabel(p,txt){return txt+' '+(p==null?'Price confirmed by email.':(p===0?'Free.':'Adds $'+p+'.'));}
+function toggleExtra(k){
+  if(k==='gift') giftBox=!giftBox;
+  if(k==='clasp') clasp=!clasp;
+  if(k==='pair'){ pair=!pair; if(!pair){pairSize=null;$('pairHint').classList.remove('show');} }
+  renderExtras(); renderSummary();
+}
+function renderExtras(){
+  $('xGift').classList.toggle('on',giftBox); $('giftWrap').style.display=giftBox?'block':'none';
+  $('xClasp').classList.toggle('on',clasp);
+  $('xPair').classList.toggle('on',pair); $('pairWrap').style.display=pair?'block':'none';
+  $('xGiftP').textContent=priceLabel(GIFT_BOX_PRICE,'Packed in our gift box, with your note written by hand.');
+  $('xClaspP').textContent=priceLabel(CLASP_PRICE,'Our own toggle clasp, made for EchElon Stones.');
+  $('xPairP').textContent='A second matching piece in another size, for a partner or a friend. '+(PAIR_DISCOUNT_PCT?'Save '+PAIR_DISCOUNT_PCT+'% on the pair.':'');
+  renderPair();
+}
+function renderPair(){
+  if(type==='necklace'){
+    $('pairFitRow').style.display='none';
+    $('pairSizeBtns').innerHTML=NECK_LENGTHS.map(l=>`<button type="button" class="opb${pairSize===l?' on':''}" onclick="pickPairSize('${l}')">${l}"</button>`).join('');
+  } else {
+    $('pairFitRow').style.display='flex';
+    $('pairFitRow').innerHTML=['Women','Men'].map(f=>`<button type="button" class="opb${pairFit===f?' on':''}" onclick="pickPairFit('${f}')">${f}'s</button>`).join('');
+    $('pairSizeBtns').innerHTML=SIZES[pairFit].map(s=>`<button type="button" class="opb${pairSize===s.label?' on':''}" onclick="pickPairSize('${s.label}')">${s.label}<small>${s.in}</small></button>`).join('');
+  }
+}
+function pickPairFit(f){pairFit=f;pairSize=null;renderPair();renderSummary();}
+function pickPairSize(l){pairSize=l;$('pairHint').classList.remove('show');renderPair();renderSummary();}
+function pairSizeText(){ if(!pairSize) return '—'; return type==='necklace'? pairSize+'"' : pairFit+"'s "+pairSize+' · '+((SIZES[pairFit].find(s=>s.label===pairSize)||{}).in||''); }
+
+// ---- Save / share link (design kept in the link, nothing stored) ----
+function encodeState(){
+  const o={t:type,f:foundation,s:chosen,fi:fit,z:size,b:bead,zo:zodiac,n:$('pNote').value.trim(),g:giftBox?1:0,gn:$('giftNote').value.trim(),c:clasp?1:0,p:pair?1:0,pf:pairFit,pz:pairSize};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function shareLink(){return location.href.split('#')[0]+'#design='+encodeState();}
+function copyShare(){
+  const u=shareLink(), inp=$('shareUrl'); inp.value=u; inp.style.display='block';
+  try{history.replaceState(null,'',u);}catch(e){}
+  const fallback=()=>{inp.select();toast('Copy the link below to save or share your design.');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>toast('Link copied. Save it, or send it to someone.'),fallback);} else fallback();
+}
+function validSize(t,f,z){ if(typeof z!=='string') return null; return t==='necklace'?(NECK_LENGTHS.includes(z)?z:null):(SIZES[f].some(s=>s.label===z)?z:null); }
+function loadFromHash(){
+  const m=/[#&]design=([A-Za-z0-9_-]+)/.exec(location.hash||''); if(!m) return false;
+  let o; try{o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){return false;}
+  if(!o||typeof o!=='object'||!FOUNDATIONS[o.t]) return false;
+  type=o.t;
+  foundation=((FOUNDATIONS[type].find(f=>f.n===o.f))||{}).n||null;
+  chosen=Array.isArray(o.s)?[...new Set(o.s.filter(n=>STONES.some(s=>s.n===n)))]:[];
+  fit=o.fi==='Men'?'Men':'Women'; size=validSize(type,fit,o.z);
+  bead=BEADS.includes(o.b)?o.b:'8mm';
+  zodiac=ZODIAC.some(z=>z[0]===o.zo)?o.zo:null;
+  $('pNote').value=typeof o.n==='string'?o.n.slice(0,160):'';
+  giftBox=!!o.g; $('giftNote').value=typeof o.gn==='string'?o.gn.slice(0,200):'';
+  clasp=!!o.c; pair=!!o.p; pairFit=o.pf==='Men'?'Men':'Women'; pairSize=pair?validSize(type,pairFit,o.pz):null;
+  document.querySelectorAll('.type').forEach(x=>x.classList.toggle('on',x.dataset.type===type));
+  $('fitW').classList.toggle('on',fit==='Women'); $('fitM').classList.toggle('on',fit==='Men');
+  $('pickNote').textContent=chosen.length?`Selected: ${chosen.join(', ')}`:'No stones selected yet.';
+  step=!foundation?1:!chosen.length?2:!size?3:4;
+  return true;
 }
 function renderSummary(){ const h=summaryHTML(); if($('summary1'))$('summary1').innerHTML=h; if($('summary2'))$('summary2').innerHTML=h; }
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
 function nextStep(){
   if(step===0 && !type){toast('Please choose a piece.');return;}
-  if(step===1 && chosen.length===0){toast('Pick at least one stone.');return;}
-  if(step===2 && !size){$('sizeHint').classList.add('show');toast('Please choose a size.');return;}
-  step=Math.min(step+1,5);showStep();
+  if(step===1 && !foundation){toast('Please choose a foundation or style.');return;}
+  if(step===2 && chosen.length===0){toast('Pick at least one stone.');return;}
+  if(step===3 && !size){$('sizeHint').classList.add('show');toast('Please choose a size.');return;}
+  if(step===4 && pair && !pairSize){$('pairHint').classList.add('show');toast('Please choose a size for the second piece.');return;}
+  step=Math.min(step+1,6);showStep();
 }
 function prevStep(){step=Math.max(step-1,0);showStep();}
 
@@ -313,15 +550,21 @@ async function submitCustom(){
   const note=$('pNote').value.trim();
   const ref='EC-'+Math.floor(100000+Math.random()*900000);
   const msg=`New CUSTOM design request (${ref}) from ${$('f_name').value}\n\n`
-    +`DESIGN:\n  Piece: ${type}\n  Stones: ${chosen.join(', ')}\n  Stone size: ${bead}\n  `
+    +`DESIGN:\n  Piece: ${type}\n  Foundation/Style: ${foundation}\n  Stones: ${chosen.join(', ')}\n  Stone size: ${bead}\n  `
     +(type==='necklace'?`Length: ${size}`:`Fit: ${fit}'s · Size ${sizeText()}`)
     +(zodiac?`\n  Zodiac: ${zodiac}`:'')
     +(note?`\n  Personalization: ${note}`:'')
+    +(clasp?`\n  Clasp: EchElon signature clasp`:'')
+    +(giftBox?`\n  Gift box: yes`+($('giftNote').value.trim()?`\n  Gift note: ${$('giftNote').value.trim()}`:''):'')
+    +(pair?`\n  Pair: yes, second piece ${pairSizeText()}`:'')
+    +`\n  Price shown: ${priceInfo().text}. Final price by email.`
+    +`\n  Estimated arrival shown: ${arrival().text}${arrival().warn?' ('+arrival().warn+')':''}`
+    +`\n  Design link: ${shareLink()}`
     +`\n\nSHIP TO:\n${$('f_addr').value}\n${$('f_city').value}, ${$('f_state').value} ${$('f_zip').value}`
     +`\n\nCONTACT:\n  ${$('f_email').value}${$('f_phone').value?'\n  '+$('f_phone').value:''}`
     +($('f_note').value.trim()?`\n\nNOTES:\n${$('f_note').value.trim()}`:'')
     +`\n\nWe'll follow up to confirm the design, pricing and deposit.`;
-  const done=()=>{$('refno').textContent=ref;step=5;showStep();};
+  const done=()=>{$('refno').textContent=ref;step=6;showStep();};
   if(!WEB3FORMS_ACCESS_KEY||WEB3FORMS_ACCESS_KEY==='YOUR_ACCESS_KEY_HERE'){console.warn('demo mode, not sent');done();return;}
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
@@ -331,7 +574,9 @@ async function submitCustom(){
 }
 
 // init
-renderStones();renderSize();renderBeads();renderZod();renderSummary();showStep();
+const loadedDesign=loadFromHash();
+renderStones();renderSize();renderBeads();renderZod();renderExtras();renderFoundations();renderSummary();showStep();
+if(loadedDesign) toast('Your saved design is loaded.');
 </script>
 </body>
 </html>

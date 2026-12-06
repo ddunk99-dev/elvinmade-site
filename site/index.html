@@ -1079,9 +1079,9 @@ body:not([data-page="home"]) .page-first{padding-top:calc(clamp(56px,8vw,96px) +
     <div class="fq"><button class="fq-q" onclick="fqToggle(this)">How long until my piece arrives?<span>+</span></button><div class="fq-a">Each piece is made to order. Crafting takes about 5–9 business days for one piece (1–2 weeks for two or three, 2–3 weeks for a full stack), then it ships — US delivery is typically 3–5 business days. Use the shipping estimator below for your timeline.</div></div>
     <div class="fq"><button class="fq-q" onclick="fqToggle(this)">How does paying work?<span>+</span></button><div class="fq-a">There's no payment at checkout. Reserve your piece, we'll email you to confirm the details, then arrange a small deposit to begin crafting. The balance is due before your piece ships.</div></div>
     <div class="fq"><button class="fq-q" onclick="fqToggle(this)">What if it doesn't fit?<span>+</span></button><div class="fq-a">Use our size guide before ordering — and if it still doesn't fit, we'll resize or exchange it free within 14 days of delivery.</div></div>
-    <div class="fq"><button class="fq-q" onclick="fqToggle(this)">Will the stones tarnish?<span>+</span></button><div class="fq-a">Genuine stones don't tarnish. To keep metal accents and clasps looking their best, remove your piece before swimming or showering, keep it away from perfume and lotion, and store it dry.</div></div>
+    <div class="fq"><button class="fq-q" onclick="fqToggle(this)">Will the stones tarnish?<span>+</span></button><div class="fq-a">The stones won't tarnish like metal can. But natural stone can lose its shine over time from water, perfume, lotion and cleaners. To keep your piece looking its best, take it off before swimming or showering, keep it away from perfume and lotion, and store it dry.</div></div>
     <div class="fq"><button class="fq-q" onclick="fqToggle(this)">Can I customize a piece?<span>+</span></button><div class="fq-a">Yes — every piece lets you choose fit, size, stone size, your zodiac, and add a personal note. Want something from scratch? Use <a href="customize.html">Design Your Own</a> to pick your stones and build it.</div></div>
-    <div class="fq"><button class="fq-q" onclick="fqToggle(this)">Do you ship outside the US?<span>+</span></button><div class="fq-a">Yes. US shipping is free on every order; Canada and international orders ship at a flat rate — check the shipping estimator for details.</div></div>
+    <div class="fq"><button class="fq-q" onclick="fqToggle(this)">Do you ship outside the US?<span>+</span></button><div class="fq-a">Yes. US shipping is free on every order. For Canada and other countries, we'll email you the shipping cost when we confirm your order.</div></div>
   </div>
 </div></section>
 
@@ -1187,7 +1187,7 @@ body:not([data-page="home"]) .page-first{padding-top:calc(clamp(56px,8vw,96px) +
   <div class="tabc" id="tc2"><div class="sg2">
     <div><h4>How to wear it</h4><p id="pmStyling"></p><div class="chips" id="pmChips"></div></div>
     <div><h4>Care</h4><p>Remove before swimming, showering or exercise. Wipe with a soft dry cloth after wear.</p>
-      <p>Avoid perfume, lotion and household cleaners — natural stone is porous and loses polish with exposure. Store away from direct sunlight.</p></div>
+      <p>Avoid perfume, lotion and household cleaners. Natural stone can lose its shine with exposure. Store away from direct sunlight.</p></div>
   </div></div>
   <div class="tabc" id="tc3"><div class="sg2">
     <div><h4>Choose your stone size</h4>
@@ -1245,8 +1245,9 @@ let curGift=null, curCollection=null;
 let bag=[], view='bag', cur=null, curSize=null, curFit='Women', curBead='8mm', curZodiac=null, filter='All', cat='bracelet', curIntent=null;
 
 $('storyImg').src=IMAGES['chakra-gold'];
-$('gal').innerHTML=['trinity','rose','memento','jade-empire','ironclad','aquarius','facet','atlas']
-  .map(k=>`<div><img src="${IMAGES[k]}" alt=""></div>`).join('');
+// Real wrist photos only (no AI-made people)
+$('gal').innerHTML=[['images/onyx-steel.webp','Onyx Steel'],['images/iron-rep.webp','Iron Rep'],['images/seven-chakra.webp','Seven Chakra'],['images/worn-moonstone-rose.webp','Moonlit Rose']]
+  .map(([src,nm])=>`<div><img src="${src}" alt="${nm} bracelet worn on the wrist" loading="lazy"></div>`).join('');
 $('cntB').textContent=PRODUCTS.filter(p=>p.cat==='bracelet').length;
 $('cntN').textContent=PRODUCTS.filter(p=>p.cat!=='bracelet').length;
 
@@ -1494,8 +1495,8 @@ function calcShip(){const d=$('shipDest').value, q=parseInt($('shipQty').value||
   const make = q>=4?'2–3 weeks':(q>=2?'1–2 weeks':'5–9 business days');
   let transit, cost, region;
   if(d==='us'){region='United States';transit='3–5 business days';cost='Free';}
-  else if(d==='ca'){region='Canada';transit='6–12 business days';cost='$12 flat';}
-  else{region='International';transit='10–21 business days';cost='$20 flat';}
+  else if(d==='ca'){region='Canada';transit='6–12 business days';cost='Quoted by email';}
+  else{region='International';transit='10–21 business days';cost='Quoted by email';}
   el.innerHTML=`<div class="ship-line"><span>Destination</span><b>${region}</b></div>
     <div class="ship-line"><span>Crafting time</span><b>${make}</b></div>
     <div class="ship-line"><span>Transit</span><b>${transit}</b></div>
@@ -1545,11 +1546,11 @@ renderBirthTabs();pickMonth(new Date().getMonth());
 renderIntentGrid();renderStackPool();renderQuiz();renderBestsellers();showCat('bracelet',false);count();
 // ---------- Pages ----------
 $('hlGrid').innerHTML=PRODUCTS.filter(p=>(p.flags||[]).includes('holiday')&&p.kind!=='giftset').sort((a,b)=>((b.flags||[]).includes('signature'))-((a.flags||[]).includes('signature'))).slice(0,8).map(cardHTML).join('');
-$('hlCount').textContent=PRODUCTS.filter(p=>(p.flags||[]).includes('holiday')).length;
+$('hlCount').textContent=PRODUCTS.filter(p=>(p.flags||[]).includes('holiday')&&p.kind!=='giftset').length; // same count as the hero: pieces only, not the gift set
 document.querySelectorAll('#menu a[href^="#"]').forEach(a=>a.addEventListener('click',closeMenu));
 route();
 // ---------- Holiday 2026 ----------
-const HOLIDAY_YEAR=2026, CUTOFF_DAY=5; // "Order by Dec 5 for Christmas" — change CUTOFF_DAY to move the date
+const HOLIDAY_YEAR=2026, CUTOFF_DAY=8; // "Order by Dec 8 for Christmas" — change CUTOFF_DAY to move the date
 const byId=id=>PRODUCTS.find(p=>p.id===id);
 const isHol=p=>(p.flags||[]).includes('holiday');
 const holFirst=(a,b)=>isHol(b)-isHol(a);
@@ -1560,7 +1561,7 @@ function renderShipbar(){const n=new Date(),y=HOLIDAY_YEAR;
   if(n<=cut){const d=Math.round((new Date(y,11,CUTOFF_DAY)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
     t=d===0?`<b>Today is the last day</b> to order for Christmas delivery. Free US shipping on every order.`
       :`Order by <b>Dec ${CUTOFF_DAY}</b> for Christmas delivery${d<=14?` \u2014 ${d} day${d===1?'':'s'} left`:''}. Free US shipping on every order.`;}
-  else if(n<=xmas) t='Christmas orders have closed. Order now for the new year \u2014 free US shipping.';
+  else if(n<=xmas) t='Orders placed now may arrive after Christmas. Free US shipping on every order.';
   else t='Free US shipping on every order. Strung by hand, made to order.';
   $('shipbarTxt').innerHTML=t;}
 renderShipbar();
@@ -1611,8 +1612,8 @@ $('gsItems').innerHTML=[9,123,16].map(id=>{const p=byId(id);return `<button oncl
 // twelve days of stone
 const TWELVE=[225,223,228,128,207,227,126,229,123,222,125,300]; // product ids for Dec 1..12
 // Daily perk for the featured piece, honored on orders placed that day (noted in the order email)
-const TW_PERK={1:'Free gift wrap',2:'Free handwritten gift note',3:'Free gift wrap',4:'10% off this piece',5:'Last day for Christmas delivery \u2014 free gift wrap',
-  6:'Free handwritten gift note',7:'10% off this piece',8:'Free gift wrap',9:'Free handwritten gift note',10:'10% off this piece',11:'Free gift wrap',12:'Free gift wrap and handwritten note'};
+const TW_PERK={1:'Free gift wrap',2:'Free handwritten gift note',3:'Free gift wrap',4:'10% off this piece',5:'Free gift wrap',
+  6:'Free handwritten gift note',7:'10% off this piece',8:'Last day for Christmas delivery \u2014 free gift wrap',9:'Free handwritten gift note',10:'10% off this piece',11:'Free gift wrap',12:'Free gift wrap and handwritten note'};
 function twPerk(id){const n=new Date();if(n.getFullYear()!==HOLIDAY_YEAR||n.getMonth()!==11)return '';const d=n.getDate();return (d>=1&&d<=12&&TWELVE[d-1]===id)?TW_PERK[d]:'';}
 const TW_PREVIEW=/[?&]preview\b/.test(location.search)||window.__TW_PREVIEW__===true;
 function renderTwelve(){const n=new Date(),y=HOLIDAY_YEAR;
