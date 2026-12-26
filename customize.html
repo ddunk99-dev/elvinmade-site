@@ -28,6 +28,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .wh{text-align:center;padding:clamp(40px,7vw,74px) 0 10px}
 .wh h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:12px 0 12px}
 .wh p{color:var(--ink-soft);max-width:56ch;margin:0 auto;font-weight:300}
+.wh .xmas-note{max-width:56ch;margin:18px auto 0;padding:10px 18px;border:1px solid var(--gold);border-radius:2px;color:var(--gold-lt);font-size:.86rem;font-weight:400;background:rgba(201,164,92,.06)}
 /* progress */
 .steps-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:34px 0 10px}
 .snav{display:flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;opacity:.5}
@@ -156,6 +157,8 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
     <div class="ey">Made to Order</div>
     <h1 class="serif">Design your own</h1>
     <p>Don't see exactly what you want? Build it. Choose your stones, size and fit — we'll hand-craft it just for you and confirm the details by email.</p>
+    <p class="xmas-note" id="xmasNote">Custom pieces take longer. For Christmas, pick a piece from the shop by Dec 8.</p>
+    <script>(function(){var d=new Date();if(d.getMonth()!==11||d.getDate()>=25){var n=document.getElementById('xmasNote');if(n)n.style.display='none';}})();</script>
   </div>
 
   <div class="steps-nav" id="stepsNav"></div>
@@ -211,7 +214,7 @@ input::placeholder,textarea::placeholder{color:#857c70;opacity:1}
         <div class="lbl">Extras <span class="opt">optional</span></div>
         <button type="button" class="xtra" id="xGift" onclick="toggleExtra('gift')"><span class="bx">✓</span><span><b>Gift box &amp; handwritten note</b><small id="xGiftP"></small></span></button>
         <div class="xsub" id="giftWrap" style="display:none"><textarea class="cin" id="giftNote" rows="2" maxlength="200" placeholder="Your note, written by hand on a card…" oninput="renderSummary()"></textarea></div>
-        <button type="button" class="xtra" id="xClasp" onclick="toggleExtra('clasp')"><span class="bx">✓</span><span><b>EchElon signature clasp</b><small id="xClaspP"></small></span></button>
+        <button type="button" class="xtra" id="xClasp" style="display:none" onclick="toggleExtra('clasp')"><span class="bx">✓</span><span><b>EchElon signature clasp</b><small id="xClaspP"></small></span></button>
         <button type="button" class="xtra" id="xPair" onclick="toggleExtra('pair')"><span class="bx">✓</span><span><b>Make it a pair</b><small id="xPairP">A second matching piece in another size, for a partner or a friend.</small></span></button>
         <div class="xsub" id="pairWrap" style="display:none">
           <div class="btns-row" id="pairFitRow"></div>
@@ -292,6 +295,7 @@ const FOUNDATIONS={
 // Prices and timing. null = not set yet, so the page says "confirmed by email".
 const PRICE_FROM={bracelet:50,necklace:75};   // lowest price in the shop for each piece type
 const GIFT_BOX_PRICE=0;      // free (Darrick, Dec 6). e.g. 8 for $8
+const SIGNATURE_CLASP_ON=false; // hidden Dec 26: set to true once Elvin has made and sold one
 const CLASP_PRICE=10;        // signature clasp upgrade, per piece (Darrick, Dec 6)
 const PAIR_DISCOUNT_PCT=10;  // % off when ordering a pair (Darrick, Dec 6)
 const CRAFT_DAYS=[[5,9],[5,10]]; // business days to make: one piece, two pieces (site: 5-9 days for one, 1-2 weeks for 2-3)
@@ -471,13 +475,13 @@ function arrival(){
 function priceLabel(p,txt){return txt+' '+(p==null?'Price confirmed by email.':(p===0?'Free.':'Adds $'+p+'.'));}
 function toggleExtra(k){
   if(k==='gift') giftBox=!giftBox;
-  if(k==='clasp') clasp=!clasp;
+  if(k==='clasp') clasp=SIGNATURE_CLASP_ON&&!clasp;
   if(k==='pair'){ pair=!pair; if(!pair){pairSize=null;$('pairHint').classList.remove('show');} }
   renderExtras(); renderSummary();
 }
 function renderExtras(){
   $('xGift').classList.toggle('on',giftBox); $('giftWrap').style.display=giftBox?'block':'none';
-  $('xClasp').classList.toggle('on',clasp);
+  $('xClasp').classList.toggle('on',clasp); $('xClasp').style.display=SIGNATURE_CLASP_ON?'':'none';
   $('xPair').classList.toggle('on',pair); $('pairWrap').style.display=pair?'block':'none';
   $('xGiftP').textContent=priceLabel(GIFT_BOX_PRICE,'Packed in our gift box, with your note written by hand.');
   $('xClaspP').textContent=priceLabel(CLASP_PRICE,'Our own toggle clasp, made for EchElon Stones.');
@@ -523,7 +527,7 @@ function loadFromHash(){
   zodiac=ZODIAC.some(z=>z[0]===o.zo)?o.zo:null;
   $('pNote').value=typeof o.n==='string'?o.n.slice(0,160):'';
   giftBox=!!o.g; $('giftNote').value=typeof o.gn==='string'?o.gn.slice(0,200):'';
-  clasp=!!o.c; pair=!!o.p; pairFit=o.pf==='Men'?'Men':'Women'; pairSize=pair?validSize(type,pairFit,o.pz):null;
+  clasp=SIGNATURE_CLASP_ON&&!!o.c; pair=!!o.p; pairFit=o.pf==='Men'?'Men':'Women'; pairSize=pair?validSize(type,pairFit,o.pz):null;
   document.querySelectorAll('.type').forEach(x=>x.classList.toggle('on',x.dataset.type===type));
   $('fitW').classList.toggle('on',fit==='Women'); $('fitM').classList.toggle('on',fit==='Men');
   $('pickNote').textContent=chosen.length?`Selected: ${chosen.join(', ')}`:'No stones selected yet.';
